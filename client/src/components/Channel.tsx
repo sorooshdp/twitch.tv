@@ -1,6 +1,6 @@
-import axios from "axios";
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { api } from "../ts/api";
 import { useChatSocket } from "../ts/hooks/useChat";
 import { ChannelProps as ChannelDetails } from "../ts/types/Channel";
 import CustomFlvPlayer from "./CustomFlvPlayer";
@@ -128,9 +128,7 @@ export const SingleChannelPage: React.FC<{
           console.error("Channel ID is undefined");
           return;
         }
-        const response = await axios.get<ChannelDetails>(
-          `https://twitch-tv-0cde.onrender.com/api/channels/${id}`,
-        );
+        const response = await api.get<ChannelDetails>(`/channels/${id}`);
         setChannelDetails(response.data);
       } catch (error) {
         console.error("Error fetching channel details:", error);
@@ -152,16 +150,16 @@ export const SingleChannelPage: React.FC<{
   const handleFollowToggle = async () => {
     try {
       if (isFollowing) {
-        await axios.post(
-          `https://twitch-tv-0cde.onrender.com/api/channels/unfollow`,
+        await api.post(
+          "/channels/unfollow",
           { channelId: id },
           {
             withCredentials: true,
           },
         );
       } else {
-        await axios.post(
-          `https://twitch-tv-0cde.onrender.com/api/channels/follow`,
+        await api.post(
+          "/channels/follow",
           { channelId: id },
           {
             withCredentials: true,

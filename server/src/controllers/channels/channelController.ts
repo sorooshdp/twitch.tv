@@ -1,10 +1,9 @@
 import { Request, Response } from "express";
+import { config } from "../../config.js";
 import Channel from "../../models/Channel.js";
 import User from "../../models/User.js";
 import { CustomeReq } from "../../types/auth.js";
 import { ChannelData } from "../../types/models.js";
-
-const STREAM_URL_BASE = "https://twitch-tv-rtmp.liara.run/live/";
 
 /**
  * Handles errors by logging them and sending a response to the client.
@@ -57,7 +56,7 @@ export const getChannelDetails = async (
       username: user.username,
       isOnline: false,
       streamKey: channel.streamKey,
-      streamUrl: `${STREAM_URL_BASE}${channel.streamKey}.flv`,
+      streamUrl: `${config.streamUrlBase}${channel.streamKey}.flv`,
     });
   } catch (error) {
     console.error("Error in getChannelDetails:", error);

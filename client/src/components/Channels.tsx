@@ -1,6 +1,6 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { api } from "../ts/api";
 
 interface ChannelProps {
   id: string;
@@ -63,9 +63,7 @@ const Channels: React.FC = () => {
   useEffect(() => {
     const fetchChannels = async () => {
       try {
-        const response = await axios.get<ChannelProps[]>(
-          "https://twitch-tv-0cde.onrender.com/api/channels",
-        );
+        const response = await api.get<ChannelProps[]>("/channels");
         setChannels(response.data);
       } catch (err) {
         console.error("Error fetching channels:", err);

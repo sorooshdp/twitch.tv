@@ -11,7 +11,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@vitejs/plugin-basic-ssl": "^1.1.0",
     "axios": "^1.7.2",
     "flv.js": "^1.6.2",
     "framer-motion": "^11.3.2",

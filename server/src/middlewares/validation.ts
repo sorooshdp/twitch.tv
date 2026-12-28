@@ -1,12 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
+import { config } from "../config.js";
 import {
   AuthRequest,
   LoginRequestBody,
   RegisterRequestBody,
 } from "../types/auth";
-
-const config = process.env;
 
 const emailRegex = /\S+@\S+\.\S+/;
 const passwordRegex = /^.{6,}$/;
@@ -97,7 +96,7 @@ export const verifyToken = (
 
   try {
     token = token.replace(/^Bearer\s+/, "");
-    const decoded = jwt.verify(token, config.TOKEN_KEY!);
+    const decoded = jwt.verify(token, config.tokenKey);
 
     req.user = decoded;
   } catch (error) {

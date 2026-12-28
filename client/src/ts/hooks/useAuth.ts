@@ -1,17 +1,8 @@
-import axios, { AxiosResponse } from "axios";
+import { AxiosResponse } from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { api } from "../api";
 import { AuthData } from "../types/Auth";
-
-export const api = axios.create({
-  baseURL: "https://twitch-tv-0cde.onrender.com/api",
-  timeout: 5000,
-  withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  },
-});
 
 export const useAuth = () => {
   const [isLoading, setIsLoading] = useState(false);

@@ -1,6 +1,6 @@
-import axios from "axios";
 import React, { ReactNode, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { api } from "../ts/api";
 import { ChannelProps as Channel } from "../ts/types/Channel";
 
 export const Logo = () => {
@@ -25,8 +25,8 @@ const Dashboard: React.FC<{ children?: ReactNode; liveChannels: object }> = ({
   useEffect(() => {
     const fetchChannels = async () => {
       try {
-        const response = await axios.get<{ followingChannels: Channel[] }>(
-          "https://twitch-tv-0cde.onrender.com/api/channels/following",
+        const response = await api.get<{ followingChannels: Channel[] }>(
+          "/channels/following",
           {
             headers: {
               Authorization: `Bearer ${JSON.parse(sessionStorage.getItem("TOKEN")!)}`,

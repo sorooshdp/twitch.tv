@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
+import { SOCKET_URL } from "../config";
 import { Message } from "../types/Channel";
 
 export const useChatSocket = (channelId: string) => {
@@ -8,7 +9,7 @@ export const useChatSocket = (channelId: string) => {
   const [connectionError, setConnectionError] = useState<string | null>(null);
 
   const initializeSocket = useCallback(() => {
-    const IO = io("https://twitch-tv-0cde.onrender.com/", {
+    const IO = io(SOCKET_URL, {
       withCredentials: true,
       transports: ["websocket"],
       timeout: 10000,

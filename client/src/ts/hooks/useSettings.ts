@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useCallback, useEffect, useState } from "react";
+import { api } from "../api";
 import { ChannelProps as ChannelInfo } from "../types/Channel";
 
 export const useSettings = () => {
@@ -11,15 +12,12 @@ export const useSettings = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await axios.get(
-        "https://twitch-tv-0cde.onrender.com/api/settings/channel",
-        {
-          withCredentials: true,
-          headers: {
-            Authorization: `Bearer ${JSON.parse(sessionStorage.getItem("TOKEN")!)}`,
-          },
+      const response = await api.get("/settings/channel", {
+        withCredentials: true,
+        headers: {
+          Authorization: `Bearer ${JSON.parse(sessionStorage.getItem("TOKEN")!)}`,
         },
-      );
+      });
       setChannelInfo(response.data);
     } catch (err) {
       if (axios.isAxiosError(err)) {
@@ -44,16 +42,12 @@ export const useSettings = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await axios.put(
-        "https://twitch-tv-0cde.onrender.com/api/settings/channel",
-        updatedInfo,
-        {
-          withCredentials: true,
-          headers: {
-            Authorization: `Bearer ${JSON.parse(sessionStorage.getItem("TOKEN")!)}`,
-          },
+      const response = await api.put("/settings/channel", updatedInfo, {
+        withCredentials: true,
+        headers: {
+          Authorization: `Bearer ${JSON.parse(sessionStorage.getItem("TOKEN")!)}`,
         },
-      );
+      });
       setChannelInfo((prevInfo) => ({ ...prevInfo, ...response.data }));
       return response.data;
     } catch (err) {
@@ -77,8 +71,8 @@ export const useSettings = () => {
       setIsLoading(true);
       setError(null);
       try {
-        const response = await axios.patch(
-          "https://twitch-tv-0cde.onrender.com/api/settings/password",
+        const response = await api.patch(
+          "/settings/password",
           { password: currentPassword, newPassword },
           {
             withCredentials: true,

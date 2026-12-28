@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import "./App.css";
 import axios from "axios";
+import { STREAMS_URL } from "./ts/config";
 
 const Main = lazy(() => import("./components/Main"));
 const Login = lazy(() => import("./components/Login"));
@@ -88,9 +89,7 @@ export const App = () => {
   useEffect(() => {
     const fetchLiveChannels = async (currentLiveChannels: object) => {
       try {
-        const streams = await axios.get(
-          "https://twitch-tv-rtmp.liara.run/api/streams",
-        );
+        const streams = await axios.get(STREAMS_URL);
         if (
           JSON.stringify(currentLiveChannels) !==
           JSON.stringify(streams.data.live)

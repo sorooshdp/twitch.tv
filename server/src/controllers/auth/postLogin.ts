@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import { Request, Response } from "express";
 import jwt from "jsonwebtoken";
+import { config } from "../../config.js";
 import User from "../../models/User.js";
 import { LoginRequestBody } from "../../types/auth.js";
 
@@ -20,7 +21,7 @@ export const postLogin = async (
           userId: user._id,
           email: user.email,
         },
-        process.env.TOKEN_KEY!,
+        config.tokenKey,
         {
           expiresIn: "8h",
         },

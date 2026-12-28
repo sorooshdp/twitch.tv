@@ -1,5 +1,6 @@
 import { Server as HttpServer } from "http";
 import { Server, Socket } from "socket.io";
+import { config } from "../config.js";
 import Channel from "../models/Channel.js";
 import Message from "../models/Message.js";
 import User from "../models/User.js";
@@ -13,7 +14,7 @@ import User from "../models/User.js";
 export const registerSocketServer = (server: HttpServer): void => {
   const io = new Server(server, {
     cors: {
-      origin: ["https://twitch-tv-seven.vercel.app", "http://localhost:3000"],
+      origin: config.corsOrigins,
       methods: ["GET", "POST"],
       credentials: true,
     },

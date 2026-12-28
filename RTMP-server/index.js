@@ -1,23 +1,24 @@
 const NodeMediaServer = require("node-media-server");
+
 const config = {
   rtmp: {
-    port: 1935,
+    port: Number(process.env.RTMP_PORT) || 1935,
     chunk_size: 60000,
     gop_cache: true,
     ping: 30,
     ping_timeout: 60,
   },
   http: {
-    port: 8000,
-    allow_origin: "*",
+    port: Number(process.env.HTTP_PORT) || 8000,
+    allow_origin: process.env.ALLOW_ORIGIN || "*",
   },
   https: {
-    port: 8443,
-    key: "./key.pem",
-    cert: "./cert.pem",
-    allow_origin: "*",
+    port: Number(process.env.HTTPS_PORT) || 8443,
+    key: process.env.HTTPS_KEY || "./key.pem",
+    cert: process.env.HTTPS_CERT || "./cert.pem",
+    allow_origin: process.env.ALLOW_ORIGIN || "*",
   },
-  logType: 3, // Log everything
+  logType: Number(process.env.LOG_TYPE) || 3, // Log everything
 };
 
 var nms = new NodeMediaServer(config);
