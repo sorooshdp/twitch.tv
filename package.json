@@ -1,0 +1,30 @@
+{
+  "name": "twitch-tv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twitch.tv clone monorepo: React client, Express API and RTMP streaming server",
+  "packageManager": "pnpm@10.2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @twitch-tv/client --filter @twitch-tv/server --parallel dev",
+    "dev:client": "pnpm --filter @twitch-tv/client dev",
+    "dev:server": "pnpm --filter @twitch-tv/server dev",
+    "dev:rtmp": "pnpm --filter @twitch-tv/rtmp-server dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "clean": "node -e \"const fs=require('node:fs'); for (const dir of ['client/dist','server/dist']) fs.rmSync(dir,{recursive:true,force:true})\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

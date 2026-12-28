@@ -1,16 +1,17 @@
 {
-    "name": "twitch.tv",
+    "name": "@twitch-tv/server",
     "version": "1.0.0",
     "description": "",
-    "main": "index.js",
+    "main": "dist/src/index.js",
     "scripts": {
         "start": "node dist/src/index.js",
-        "dev": "tsc && nodemon --watch 'src/**/*.ts'",
+        "dev": "tsx watch src/index.ts",
         "build": "tsc",
+        "typecheck": "tsc --noEmit",
+        "lint": "biome lint .",
         "watch": "tsc -w",
         "test": "jest",
-        "lint": "eslint . --ext .ts",
-        "clean": "rimraf dist"
+        "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
     },
     "keywords": [],
     "author": "",
@@ -25,7 +26,6 @@
         "joi": "^17.13.1",
         "jsonwebtoken": "^9.0.2",
         "mongoose": "^8.4.0",
-        "nodemon": "^3.1.0",
         "socket.io": "^4.7.5",
         "uuid": "^9.0.1",
         "uuidv4": "^6.2.13"
@@ -33,10 +33,12 @@
     "type": "module",
     "devDependencies": {
         "@types/bcryptjs": "^2.4.6",
+        "@types/cors": "^2.8.19",
         "@types/express": "^4.17.21",
         "@types/jsonwebtoken": "^9.0.6",
         "@types/node": "^20.12.12",
-        "ts-node": "^10.9.2",
+        "@types/uuid": "^9.0.8",
+        "tsx": "^4.23.16",
         "typescript": "^5.4.5"
     }
 }
