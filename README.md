@@ -2,11 +2,11 @@
 
 A Twitch.tv clone split into three packages:
 
-| Package        | Path            | Stack                                          |
-| -------------- | --------------- | ---------------------------------------------- |
-| `@twitch-tv/client`     | `client/`       | React, Vite, TypeScript, Tailwind, flv.js      |
-| `@twitch-tv/server`     | `server/`       | Express, Mongoose, socket.io, TypeScript        |
-| `@twitch-tv/rtmp-server`| `RTMP-server/`  | node-media-server (RTMP ingest + HTTP-FLV)      |
+| Package                  | Path           | Stack                                      |
+| ------------------------ | -------------- | ------------------------------------------ |
+| `@twitch-tv/client`      | `client/`      | React, Vite, TypeScript, Tailwind, flv.js  |
+| `@twitch-tv/server`      | `server/`      | Express, Mongoose, socket.io, TypeScript   |
+| `@twitch-tv/rtmp-server` | `RTMP-server/` | node-media-server (RTMP ingest + HTTP-FLV) |
 
 ## Requirements
 
@@ -37,11 +37,11 @@ pnpm dev:rtmp
 
 ## Scripts
 
-| Command          | Description                                      |
-| ---------------- | ------------------------------------------------ |
-| `pnpm build`     | Build all workspace packages                     |
-| `pnpm typecheck` | Type-check all workspace packages                |
-| `pnpm lint`      | Lint the repo with Biome                         |
-| `pnpm format`    | Format the repo with Biome                       |
-| `pnpm check`     | Run Biome lint + format checks                   |
-| `pnpm clean`     | Remove build output                              |
+| Command          | Description                       |
+| ---------------- | --------------------------------- |
+| `pnpm build`     | Build all workspace packages      |
+| `pnpm typecheck` | Type-check all workspace packages |
+| `pnpm lint`      | Lint the repo with Biome          |
+| `pnpm format`    | Format the repo with Biome        |
+| `pnpm check`     | Run Biome lint + format checks    |
+| `pnpm clean`     | Remove build output               |

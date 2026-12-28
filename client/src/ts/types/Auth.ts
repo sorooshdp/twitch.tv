@@ -5,7 +5,7 @@ export type AuthData = {
 };
 
 export interface PasswordData {
-    currentPassword: string;
-    newPassword: string;
-    confirmNewPassword: string;
+  currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
 }

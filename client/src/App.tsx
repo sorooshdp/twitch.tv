@@ -1,5 +1,11 @@
-import React, { ReactNode, useEffect, useState, lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import React, { lazy, ReactNode, Suspense, useEffect, useState } from "react";
+import {
+  Navigate,
+  Route,
+  BrowserRouter as Router,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 import "./App.css";
 import axios from "axios";
 
@@ -12,130 +18,143 @@ const Channel = lazy(() => import("./components/Channel"));
 const Settings = lazy(() => import("./components/Settings"));
 
 const CuteSpinner = () => {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="relative w-16 h-16">
-          <div className="absolute top-0 left-0 right-0 bottom-0 border-4 border-purple-200 rounded-full"></div>
-          <div className="absolute top-0 left-0 right-0 bottom-0 border-4 border-purple-500 rounded-full animate-spin" style={{ borderTopColor: 'transparent' }}></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-purple-500 rounded-full animate-pulse"></div>
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-white rounded-full"></div>
-        </div>
+  return (
+    <div className="flex items-center justify-center h-screen">
+      <div className="relative w-16 h-16">
+        <div className="absolute top-0 left-0 right-0 bottom-0 border-4 border-purple-200 rounded-full"></div>
+        <div
+          className="absolute top-0 left-0 right-0 bottom-0 border-4 border-purple-500 rounded-full animate-spin"
+          style={{ borderTopColor: "transparent" }}
+        ></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-purple-500 rounded-full animate-pulse"></div>
+        <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-white rounded-full"></div>
       </div>
-    );
-  };
+    </div>
+  );
+};
 
 const useAuth = () => {
-    const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
 
-    useEffect(() => {
-        const checkAuth = () => {
-            const token = sessionStorage.getItem("TOKEN");
-            setIsAuthenticated(token !== null);
-        };
+  useEffect(() => {
+    const checkAuth = () => {
+      const token = sessionStorage.getItem("TOKEN");
+      setIsAuthenticated(token !== null);
+    };
 
-        checkAuth();
-        window.addEventListener("storage", checkAuth);
+    checkAuth();
+    window.addEventListener("storage", checkAuth);
 
-        return () => {
-            window.removeEventListener("storage", checkAuth);
-        };
-    }, []);
+    return () => {
+      window.removeEventListener("storage", checkAuth);
+    };
+  }, []);
 
-    return isAuthenticated;
+  return isAuthenticated;
 };
 
 const PrivateRoute: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const isAuthenticated = useAuth();
-    const location = useLocation();
+  const isAuthenticated = useAuth();
+  const location = useLocation();
 
-    if (isAuthenticated === null) {
-        return <CuteSpinner />;
-    }
+  if (isAuthenticated === null) {
+    return <CuteSpinner />;
+  }
 
-    if (isAuthenticated === false) {
-        return <Navigate to="/login" state={{ from: location }} replace />;
-    }
+  if (isAuthenticated === false) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
 
-    return <>{children}</>;
+  return <>{children}</>;
 };
 
 const PublicRoute: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const isAuthenticated = useAuth();
+  const isAuthenticated = useAuth();
 
-    if (isAuthenticated === null) {
-        return <CuteSpinner />;
-    }
+  if (isAuthenticated === null) {
+    return <CuteSpinner />;
+  }
 
-    if (isAuthenticated === true) {
-        return <Navigate to="/dashboard/channels" replace />;
-    }
+  if (isAuthenticated === true) {
+    return <Navigate to="/dashboard/channels" replace />;
+  }
 
-    return <>{children}</>;
+  return <>{children}</>;
 };
 
 export const App = () => {
-    const [liveChannels, setLiveChannels] = useState({});
+  const [liveChannels, setLiveChannels] = useState({});
 
-    useEffect(() => {
-        const fetchLiveChannels = async (currentLiveChannels: object) => {
-            try {
-                const streams = await axios.get("https://twitch-tv-rtmp.liara.run/api/streams");
-                if (JSON.stringify(currentLiveChannels) !== JSON.stringify(streams.data.live)) {
-                    setLiveChannels({...streams.data.live});
-                    console.log(liveChannels);
-                }
-            } catch (error) {
-                console.error("Error fetching live channels:", error);
+  useEffect(() => {
+    const fetchLiveChannels = async (currentLiveChannels: object) => {
+      try {
+        const streams = await axios.get(
+          "https://twitch-tv-rtmp.liara.run/api/streams",
+        );
+        if (
+          JSON.stringify(currentLiveChannels) !==
+          JSON.stringify(streams.data.live)
+        ) {
+          setLiveChannels({ ...streams.data.live });
+          console.log(liveChannels);
+        }
+      } catch (error) {
+        console.error("Error fetching live channels:", error);
+      }
+    };
+
+    const interval = setInterval(() => fetchLiveChannels(liveChannels), 10000);
+
+    return () => clearInterval(interval);
+  }, [liveChannels]);
+
+  return (
+    <Router>
+      <Suspense fallback={<CuteSpinner />}>
+        <Routes>
+          <Route path="/" element={<Main />} />
+          <Route
+            path="/login"
+            element={
+              <PublicRoute>
+                <Login />
+              </PublicRoute>
             }
-        };
-
-        const interval = setInterval(() => fetchLiveChannels(liveChannels), 10000);
-
-        return () => clearInterval(interval);
-    }, [liveChannels]);
-
-    return (
-        <Router>
-            <Suspense fallback={<CuteSpinner />}>
-                <Routes>
-                    <Route path="/" element={<Main />} />
+          />
+          <Route
+            path="/signup"
+            element={
+              <PublicRoute>
+                <Signup />
+              </PublicRoute>
+            }
+          />
+          <Route
+            path="/dashboard/*"
+            element={
+              <PrivateRoute>
+                <Dashboard liveChannels={liveChannels}>
+                  <Routes>
+                    <Route path="/settings" element={<Settings />} />
+                    <Route path="/channels" element={<Channels />} />
                     <Route
-                        path="/login"
-                        element={
-                            <PublicRoute>
-                                <Login />
-                            </PublicRoute>
-                        }
+                      path="/channels/:id"
+                      element={
+                        <Channel
+                          sidebarOpen={false}
+                          liveChannels={liveChannels}
+                        />
+                      }
                     />
-                    <Route
-                        path="/signup"
-                        element={
-                            <PublicRoute>
-                                <Signup />
-                            </PublicRoute>
-                        }
-                    />
-                    <Route
-                        path="/dashboard/*"
-                        element={
-                            <PrivateRoute>
-                                <Dashboard liveChannels={liveChannels}>
-                                    <Routes>
-                                        <Route path="/settings" element={<Settings />} />
-                                        <Route path="/channels" element={<Channels />} />
-                                        <Route
-                                            path="/channels/:id"
-                                            element={<Channel sidebarOpen={false} liveChannels={liveChannels} />}
-                                        />
-                                    </Routes>
-                                </Dashboard>
-                            </PrivateRoute>
-                        }
-                    />
-                </Routes>
-            </Suspense>
-        </Router>
-    );
+                  </Routes>
+                </Dashboard>
+              </PrivateRoute>
+            }
+          />
+        </Routes>
+      </Suspense>
+    </Router>
+  );
 };
 
 export default App;

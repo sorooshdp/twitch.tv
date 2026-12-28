@@ -3,7 +3,9 @@ import { ChannelProps as FormData } from "../ts/types/Channel";
 
 interface ChannelInfoFormProps {
   formData: FormData;
-  handleInputChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void; 
+  handleInputChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => void;
   handleSubmit: (e: React.FormEvent) => Promise<void>;
   isUpdating: boolean;
   updateError: string | null;
@@ -15,11 +17,27 @@ export const ChannelInfoForm: React.FC<ChannelInfoFormProps> = React.memo(
       onSubmit={handleSubmit}
       className="bg-[#0D1B1E] rounded-lg p-4 sm:p-6 mb-8 shadow-lg backdrop-blur-sm bg-opacity-50"
     >
-      <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-primary">Channel Information</h2>
+      <h2 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-primary">
+        Channel Information
+      </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-        {(["title", "description", "avatarUrl", "username", "thumbnailUrl"] as const).map((field) => (
-          <div key={field} className={field === "description" ? "sm:col-span-2" : ""}>
-            <label className="block text-secondary text-sm font-bold mb-2" htmlFor={field}>
+        {(
+          [
+            "title",
+            "description",
+            "avatarUrl",
+            "username",
+            "thumbnailUrl",
+          ] as const
+        ).map((field) => (
+          <div
+            key={field}
+            className={field === "description" ? "sm:col-span-2" : ""}
+          >
+            <label
+              className="block text-secondary text-sm font-bold mb-2"
+              htmlFor={field}
+            >
               {field.charAt(0).toUpperCase() + field.slice(1)}
             </label>
             {field === "description" ? (
@@ -28,7 +46,7 @@ export const ChannelInfoForm: React.FC<ChannelInfoFormProps> = React.memo(
                 id={field}
                 name={field}
                 value={formData[field]}
-                onChange={handleInputChange}  
+                onChange={handleInputChange}
                 rows={3}
               />
             ) : (
@@ -38,7 +56,7 @@ export const ChannelInfoForm: React.FC<ChannelInfoFormProps> = React.memo(
                 name={field}
                 type="text"
                 value={formData[field]}
-                onChange={handleInputChange}  
+                onChange={handleInputChange}
               />
             )}
           </div>
@@ -53,8 +71,9 @@ export const ChannelInfoForm: React.FC<ChannelInfoFormProps> = React.memo(
           {isUpdating ? "Updating..." : "Update Channel Info"}
         </button>
       </div>
-      {updateError && <p className="text-red-500 mt-4 text-sm">{updateError}</p>}
+      {updateError && (
+        <p className="text-red-500 mt-4 text-sm">{updateError}</p>
+      )}
     </form>
-  )
+  ),
 );
-

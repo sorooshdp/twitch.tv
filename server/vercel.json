@@ -1,22 +1,22 @@
 {
-    "outputDirectory": "dist",
-    "builds": [
-        {
-            "src": "src/index.ts",
-            "use": "@vercel/node",
-            "config": {
-                "outputDirectory": "dist"
-            }
-        }
-    ],
-    "routes": [
-        {
-          "src": "/socket.io/(.*)",
-          "dest": "src/index.ts"
-        },
-        {
-          "src": "/(.*)",
-          "dest": "src/index.ts"
-        }
-      ]
+  "outputDirectory": "dist",
+  "builds": [
+    {
+      "src": "src/index.ts",
+      "use": "@vercel/node",
+      "config": {
+        "outputDirectory": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/socket.io/(.*)",
+      "dest": "src/index.ts"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "src/index.ts"
+    }
+  ]
 }

@@ -1,6 +1,8 @@
-export const isEmail = (value: string): boolean => /\S+@\S+\.\S+/.test(value) || value === "";
+export const isEmail = (value: string): boolean =>
+  /\S+@\S+\.\S+/.test(value) || value === "";
 
-export const isAlphanumeric = (value: string): boolean => /^[a-zA-Z0-9]+$/.test(value);
+export const isAlphanumeric = (value: string): boolean =>
+  /^[a-zA-Z0-9]+$/.test(value);
 
 /**
  * Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character
@@ -8,4 +10,6 @@ export const isAlphanumeric = (value: string): boolean => /^[a-zA-Z0-9]+$/.test(
  * @returns boolean
  */
 export const isPassword = (value: string): boolean =>
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_-])[A-Za-z\d@$!%*?&_-]{8,}$/.test(value) || value === "";
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&_-])[A-Za-z\d@$!%*?&_-]{8,}$/.test(
+    value,
+  ) || value === "";

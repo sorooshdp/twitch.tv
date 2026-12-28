@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import { Message } from "../types/Channel";
 
@@ -11,7 +11,7 @@ export const useChatSocket = (channelId: string) => {
     const IO = io("https://twitch-tv-0cde.onrender.com/", {
       withCredentials: true,
       transports: ["websocket"],
-      timeout: 10000, 
+      timeout: 10000,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
     });
@@ -48,9 +48,12 @@ export const useChatSocket = (channelId: string) => {
 
     IO.emit("join-channel", channelId);
 
-    IO.on("chat-history", (data: { channelId: string; messages: Message[] }) => {
-      setMessages(data.messages);
-    });
+    IO.on(
+      "chat-history",
+      (data: { channelId: string; messages: Message[] }) => {
+        setMessages(data.messages);
+      },
+    );
 
     IO.on("new-message", (message: Message) => {
       console.log("Message received on client:", message);
@@ -63,16 +66,19 @@ export const useChatSocket = (channelId: string) => {
     };
   }, [channelId, initializeSocket]);
 
-  const sendMessage = useCallback((content: string, author: string) => {
-    if (socket) {
-      const message: Message = {
-        author,
-        content,
-        date: new Date().toISOString(),
-      };
-      socket.emit("chat-message", { channelId, message });
-    }
-  }, [socket, channelId]);
+  const sendMessage = useCallback(
+    (content: string, author: string) => {
+      if (socket) {
+        const message: Message = {
+          author,
+          content,
+          date: new Date().toISOString(),
+        };
+        socket.emit("chat-message", { channelId, message });
+      }
+    },
+    [socket, channelId],
+  );
 
   return { messages, sendMessage, connectionError };
 };

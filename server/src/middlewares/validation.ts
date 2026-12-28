@@ -1,6 +1,10 @@
-import { Request, Response, NextFunction } from "express";
+import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import { AuthRequest, LoginRequestBody, RegisterRequestBody } from "../types/auth";
+import {
+  AuthRequest,
+  LoginRequestBody,
+  RegisterRequestBody,
+} from "../types/auth";
 
 const config = process.env;
 
@@ -8,71 +12,97 @@ const emailRegex = /\S+@\S+\.\S+/;
 const passwordRegex = /^.{6,}$/;
 
 export const validateRegister = (
-    req: Request<{}, {}, RegisterRequestBody>,
-    res: Response,
-    next: NextFunction
+  req: Request<{}, {}, RegisterRequestBody>,
+  res: Response,
+  next: NextFunction,
 ): void => {
-    const { username, email, password } = req.body;
+  const { username, email, password } = req.body;
 
-    if (!username || typeof username !== "string") {
-        console.log("err on username");
-        res.status(400).json({ error: "Username is required and must be alphanumeric." });
-        return;
-    }
-    if (!email || typeof email !== "string" || !emailRegex.test(email)) {
-        console.log("err on email");
-        res.status(400).json({ error: "A valid email is required." });
-        return;
-    }
-    if (!password || typeof password !== "string" || !passwordRegex.test(password)) {
-        console.log("err on pass");
-        res.status(400).json({ error: "Password is required and must be at least 6 characters long." });
-        return;
-    }
-    next();
+  if (!username || typeof username !== "string") {
+    console.log("err on username");
+    res
+      .status(400)
+      .json({ error: "Username is required and must be alphanumeric." });
+    return;
+  }
+  if (!email || typeof email !== "string" || !emailRegex.test(email)) {
+    console.log("err on email");
+    res.status(400).json({ error: "A valid email is required." });
+    return;
+  }
+  if (
+    !password ||
+    typeof password !== "string" ||
+    !passwordRegex.test(password)
+  ) {
+    console.log("err on pass");
+    res.status(400).json({
+      error: "Password is required and must be at least 6 characters long.",
+    });
+    return;
+  }
+  next();
 };
 
-export const validateLogin = (req: Request<{}, {}, LoginRequestBody>, res: Response, next: NextFunction): void => {
-    const { email, password } = req.body;
+export const validateLogin = (
+  req: Request<{}, {}, LoginRequestBody>,
+  res: Response,
+  next: NextFunction,
+): void => {
+  const { email, password } = req.body;
 
-    if (!email || typeof email !== "string" || !emailRegex.test(email)) {
-        res.status(400).json({ error: "A valid email is required." });
-        return;
-    }
-    if (!password || typeof password !== "string" || !passwordRegex.test(password)) {
-        res.status(400).json({ error: "Password is required and must be at least 6 characters long." });
-        return;
-    }
-    next();
+  if (!email || typeof email !== "string" || !emailRegex.test(email)) {
+    res.status(400).json({ error: "A valid email is required." });
+    return;
+  }
+  if (
+    !password ||
+    typeof password !== "string" ||
+    !passwordRegex.test(password)
+  ) {
+    res.status(400).json({
+      error: "Password is required and must be at least 6 characters long.",
+    });
+    return;
+  }
+  next();
 };
 
-export const validateChannelId = (req: Request<{}, {}>, res: Response, next: NextFunction): void => {
-    const { channelId } = req.body;
+export const validateChannelId = (
+  req: Request<{}, {}>,
+  res: Response,
+  next: NextFunction,
+): void => {
+  const { channelId } = req.body;
 
-    if (typeof channelId != "string") {
-        res.status(400).json({ error: "channel id is not valid!" });
-        return;
-    }
+  if (typeof channelId != "string") {
+    res.status(400).json({ error: "channel id is not valid!" });
+    return;
+  }
 
-    next();
+  next();
 };
 
-export const verifyToken = (req: AuthRequest, res: Response, next: NextFunction) => {
-    let token = req.body.token || req.query.token || req.header("Authorization");
+export const verifyToken = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  let token = req.body.token || req.query.token || req.header("Authorization");
 
-    if (!token) {
-        console.log("token not found!");
-        res.status(401).send("you should provide the token for auth");
-    }
+  if (!token) {
+    console.log("token not found!");
+    res.status(401).send("you should provide the token for auth");
+  }
 
-    try {
-        token = token.replace(/^Bearer\s+/, "");
-        const decoded = jwt.verify(token, config.TOKEN_KEY!);
+  try {
+    token = token.replace(/^Bearer\s+/, "");
+    const decoded = jwt.verify(token, config.TOKEN_KEY!);
 
-        req.user = decoded;
-    } catch (error) {
-        return res.status(401).send("invalid token");
-    }
+    req.user = decoded;
+  } catch (error) {
+    return res.status(401).send("invalid token");
+  }
 
-    next();
+  next();
 };

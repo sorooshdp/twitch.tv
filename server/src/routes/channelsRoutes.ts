@@ -1,9 +1,9 @@
 import express from "express";
 import {
-    getChannelDetails,
-    getChannels,
-    getFollowingChannels,
-    postFollowChannel,
+  getChannelDetails,
+  getChannels,
+  getFollowingChannels,
+  postFollowChannel,
 } from "../controllers/channels/channelController.js";
 import { verifyToken } from "../middlewares/validation.js";
 
